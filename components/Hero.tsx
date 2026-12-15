@@ -13,8 +13,7 @@ export default function Hero() {
         <p className="mt-6 text-lg leading-relaxed text-neutral-300">
           I build fast, responsive web applications with clean interfaces and
           thoughtful architecture. Focused on turning product ideas into reliable,
-          client-ready software with [Next.js](https://nextjs.org/) and
-          [React](https://react.dev/).
+          client-ready software with Next.js and React.
         </p>
 
         <div className="mt-10 flex flex-wrap items-center gap-4">
