@@ -8,6 +8,14 @@ type Project = {
 
 const projects: Project[] = [
   {
+    title: "FlowPilot",
+    roleOrType: "SaaS Landing Page · App Router",
+    summary:
+      "Warm editorial product landing page with a live client milestone preview card, monthly/annual pricing toggle, and interactive FAQ accordions.",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
+    highlight: "Distinct visual identity, interactive pricing state, and accessible contrast",
+  },
+  {
     title: "Next.js Dashboard",
     roleOrType: "Web Application · App Router",
     summary:
@@ -52,7 +60,7 @@ export default function Projects() {
         </p>
       </div>
 
-      <div className="mt-12 grid gap-6 md:grid-cols-3">
+      <div className="mt-12 grid gap-6 sm:grid-cols-2">
         {projects.map((project) => (
           <article
             key={project.title}
