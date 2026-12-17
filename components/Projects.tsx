@@ -4,9 +4,21 @@ type Project = {
   summary: string;
   stack: string[];
   highlight: string;
+  liveUrl?: string;
+  githubUrl?: string;
 };
 
 const projects: Project[] = [
+  {
+    title: "PDF Citation Chat",
+    roleOrType: "AI Web App · App Router",
+    summary:
+      "AI-powered PDF Q&A app that extracts document text in the browser, answers questions grounded in the uploaded file, and lets users click page citations to jump directly to highlighted quotes.",
+    stack: ["Next.js", "TypeScript", "Gemini API", "pdfjs-dist"],
+    highlight: "Client-side PDF parsing, structured JSON citations, and smooth scroll-to-highlight",
+    liveUrl: "https://pdf-chat-citations.vercel.app/",
+    githubUrl: "https://github.com/devtechlucky/pdf-chat-citations",
+  },
   {
     title: "FlowPilot",
     roleOrType: "SaaS Landing Page · App Router",
@@ -14,6 +26,7 @@ const projects: Project[] = [
       "Warm editorial product landing page with a live client milestone preview card, monthly/annual pricing toggle, and interactive FAQ accordions.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS"],
     highlight: "Distinct visual identity, interactive pricing state, and accessible contrast",
+    liveUrl: "https://flowpilot-landing-six.vercel.app/",
   },
   {
     title: "Next.js Dashboard",
@@ -90,6 +103,31 @@ export default function Projects() {
                   </li>
                 ))}
               </ul>
+
+              {(project.liveUrl || project.githubUrl) && (
+                <div className="mt-5 flex flex-wrap gap-4 text-xs font-medium">
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-white underline underline-offset-4 transition hover:text-neutral-300"
+                    >
+                      Live Demo ↗
+                    </a>
+                  )}
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-neutral-400 underline underline-offset-4 transition hover:text-white"
+                    >
+                      Source Code ↗
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
           </article>
         ))}
